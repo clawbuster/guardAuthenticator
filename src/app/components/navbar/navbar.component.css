@@ -1,0 +1,14 @@
+.custom-toolbar{
+    background-color: rgb(19, 157, 199) !important;
+    color:aliceblue;
+}
+
+.spacer{
+    flex:1;
+}
+
+#title{
+    color: "white";
+    margin-left: 0.6em;
+    
+}

@@ -1,0 +1,32 @@
+<mat-toolbar class="custom-toolbar">
+    <mat-icon>donut_small</mat-icon>
+    <a [routerLink]="['/']" id="title">jp's Shop</a>
+  
+    <span class="spacer"></span>
+    <div>
+      <a mat-button [routerLink]="['/cart']">Cart</a>
+    </div>
+  
+    <button
+      *ngIf="displayName; else login"
+      [mat-menu-trigger-for]="loggedInMenu"
+      mat-raised-button
+      color="accent"
+    >
+      {{ displayName }}
+    </button>
+  
+    <ng-template #login>
+      <button mat-raised-button color="accent" [routerLink]="['/login']">
+        Login
+      </button>
+    </ng-template>
+  
+    <mat-menu #loggedInMenu>
+      <button mat-menu-item [routerLink]="['/manOrder']">Manage Orders</button>
+      <button mat-menu-item [routerLink]="['/manProduct']">Manage Products</button>
+      <button mat-menu-item [routerLink]="['/order']">Orders</button>
+      <button mat-menu-item (click)="logout()">Logout</button>
+    </mat-menu>
+  </mat-toolbar>
+  
